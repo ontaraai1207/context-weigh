@@ -9,7 +9,7 @@
       content="Scan a Git checkout, select files for a coding task and preview a Markdown bundle within a token budget."
     />
     <link rel="canonical" href="https://ontaraai1207.github.io/context-weigh/" />
-    <meta property="og:title" content="Context Weigh v1.1.0 · Choose files for a coding task" />
+    <meta property="og:title" content="Context Weigh v1.1.1 · Choose files for a coding task" />
     <meta property="og:image" content="https://ontaraai1207.github.io/context-weigh/dashboard.png" />
     <link rel="icon" href="logo.svg" />
     <style>
@@ -230,7 +230,7 @@
     <main>
       <section class="hero">
         <div>
-          <div class="kicker">Developer guide · 1.1.0</div>
+          <div class="kicker">Developer guide · 1.1.1</div>
           <h1>Which files <span>fit?</span></h1>
           <p>
             Give Context Weigh a coding task and a token budget. See what takes
@@ -266,18 +266,18 @@
           <option value="pip">pip · virtual environment</option>
           <option value="uv">uvx · isolated run</option>
         </select>
-        <pre><code id="command">python -m pip install --no-index --find-links https://ontaraai1207.github.io/context-weigh/packages/ context-weigh==1.1.0
+        <pre><code id="command">python -m pip install --no-index --find-links https://ontaraai1207.github.io/context-weigh/packages/ context-weigh==1.1.1
 context-weigh --version
 context-weigh dashboard</code></pre>
         <button id="copy">Copy commands</button> <span role="status" id="copied"></span>
         <p>Keep the dashboard URL private. Stop it with Ctrl+C.</p>
-        <p><a href="packages/">Get the offline wheel</a> · <a href="try.html" download="Context-Weigh-Demo.html">Download the standalone demo</a> · <a href="https://github.com/ontaraai1207/context-weigh/releases/tag/v1.1.0">Release and checksums</a></p>
+        <p><a href="packages/">Get the offline wheel</a> · <a href="try.html" download="Context-Weigh-Demo.html">Download the standalone demo</a> · <a href="https://github.com/ontaraai1207/context-weigh/releases/tag/v1.1.1">Release and checksums</a></p>
       </section>
       <section id="tasks">
         <div class="kicker">New in 1.1</div>
         <h2>Choose files for the change you want to make</h2>
         <p>Describe a task and choose <strong>Match files</strong>. Open
-        <strong>Why these files?</strong> to inspect matches and omissions.
+        <strong>Why these files?</strong> to see the estimated cost of each file with Markdown. If a match is skipped, check how far it went over budget or whether it hit the 16 MiB preview limit.
         <strong>Use suggestions</strong> replaces the full selection. You can undo
         it before refreshing. Try <a href="try.html#challenge">the 120-token example</a>
         to compare task ranking with size-based fitting.</p>
@@ -425,7 +425,7 @@ context-weigh dashboard</code></pre>
       const pip = command.textContent;
       document.getElementById("method").onchange = (event) => {
         command.textContent = event.target.value === "pip" ? pip :
-          "uvx --no-index --find-links https://ontaraai1207.github.io/context-weigh/packages/ --from context-weigh==1.1.0 context-weigh dashboard";
+          "uvx --no-index --find-links https://ontaraai1207.github.io/context-weigh/packages/ --from context-weigh==1.1.1 context-weigh dashboard";
         copied.textContent = "";
       };
       document.getElementById("copy").onclick = async () => {
