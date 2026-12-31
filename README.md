@@ -168,6 +168,32 @@ Create `.contextweighignore` at the Git root. Git applies its exclude pattern sy
 
 Only tracked working-tree files in scope are considered, including local edits. Missing or unreadable files, symlinks, directories and files containing a zero byte are skipped. This check can miss some binaries or exclude UTF-16 text. Scanning reads full files for duplicate detection. Reports can reveal filenames and task terms. Review them before sharing.
 
+### Troubleshoot a missing file
+
+If a file is missing from the report, first check whether Git tracks it, then check `.contextweighignore`. With `context-weigh` installed, try this example in a temporary repository using only invented text (Bash or a similar shell):
+
+```sh
+(
+  set -eu
+  demo=$(mktemp -d)
+  trap 'rm -rf -- "$demo"' EXIT
+  cd "$demo"
+  git init -q
+  printf 'included example\n' > included.txt
+  printf 'excluded example\n' > excluded.txt
+  printf 'untracked example\n' > untracked.txt
+  printf '%s\n' excluded.txt > .contextweighignore
+  git add included.txt excluded.txt
+  git ls-files
+  git status --short
+  context-weigh . --top 5
+)
+```
+
+`git ls-files` lists `excluded.txt` and `included.txt`. `git status --short` shows `untracked.txt` as `??`. The report begins with `1 files | 17 bytes | ~5 tokens (bytes/4) | 0 skipped | 1 ignored` and lists only `included.txt`. The untracked file never enters the scan, so it does not count as ignored or skipped. The tracked `excluded.txt` is counted as ignored because it matches `.contextweighignore`.
+
+No commit is needed for this staged-file example. Do not add private files to Git just to make them appear in the report. `.contextweighignore` controls this scan, not what Git tracks or commits.
+
 ## What's changed since the first version
 
 I still use the size report when I want a quick overview. Two updates changed how I use the tool for an actual fix.
