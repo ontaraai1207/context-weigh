@@ -1,6 +1,8 @@
 <img src="https://raw.githubusercontent.com/ontaraai1207/context-weigh/main/docs/logo.svg" width="60" alt="">
 
 # Context Weigh
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ontaraai1207-context-weigh-8ee148e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ontaraai1207-context-weigh-8ee148e1)
+
 
 [Try the dashboard without installing](https://ontaraai1207.github.io/context-weigh/try.html) · [Documentation](https://ontaraai1207.github.io/context-weigh/) · [Benchmarks](https://github.com/ontaraai1207/context-weigh/tree/main/benchmarks) · [Quickstart](https://github.com/ontaraai1207/context-weigh#try-it) · [Watch the demo](https://github.com/ontaraai1207/context-weigh/blob/main/docs/demo.gif) · [Integrations](https://github.com/ontaraai1207/context-weigh/blob/main/INTEGRATIONS.md) · [Contribute](https://github.com/ontaraai1207/context-weigh/blob/main/CONTRIBUTING.md) · [Changes](https://github.com/ontaraai1207/context-weigh/blob/main/CHANGELOG.md)
 
