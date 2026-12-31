@@ -54,6 +54,21 @@ class Features(unittest.TestCase):
         self.assertEqual(report["bytes"], sum(len(s.encode()) for s in files.values()))
         self.assertEqual(report["estimated_tokens"], 5)
 
+    def test_module_extension_language_breakdown(self):
+        files = {
+            "entry.mts": "1234",
+            "types.cts": "12345678",
+            "config.cjs": "1234",
+            "notes.unknown": "12345678",
+        }
+        self.files(files)
+        report = self.run_json()
+        self.assertEqual(
+            report["languages"],
+            {"TypeScript": 3, "JavaScript": 1, "Other": 2},
+        )
+        self.assertEqual(report["bytes"], sum(len(s.encode()) for s in files.values()))
+
     def test_price_and_window(self):
         self.files({"a": "x" * 4000})
         r = self.run_json("--window", "500", "--price", "2.5")
