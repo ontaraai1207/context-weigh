@@ -1,8 +1,8 @@
 <img src="https://raw.githubusercontent.com/ontaraai1207/context-weigh/main/docs/logo.svg" width="60" alt="">
 
 # Context Weigh
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ontaraai1207-context-weigh-8ee148e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ontaraai1207-context-weigh-8ee148e1)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ontaraai1207-context-weigh-8ee148e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ontaraai1207-context-weigh-8ee148e1)
 
 [Try the dashboard without installing](https://ontaraai1207.github.io/context-weigh/try.html) · [Documentation](https://ontaraai1207.github.io/context-weigh/) · [Benchmarks](https://github.com/ontaraai1207/context-weigh/tree/main/benchmarks) · [Quickstart](https://github.com/ontaraai1207/context-weigh#try-it) · [Watch the demo](https://github.com/ontaraai1207/context-weigh/blob/main/docs/demo.gif) · [Integrations](https://github.com/ontaraai1207/context-weigh/blob/main/INTEGRATIONS.md) · [Contribute](https://github.com/ontaraai1207/context-weigh/blob/main/CONTRIBUTING.md) · [Changes](https://github.com/ontaraai1207/context-weigh/blob/main/CHANGELOG.md)
 
@@ -12,12 +12,12 @@ It runs locally with Python 3.9+ and modern Git. The core tool needs no third-pa
 
 **[Try the 120-token challenge](https://ontaraai1207.github.io/context-weigh/try.html#challenge)** · [See how 70 and 118 tokens led to different choices](https://ontaraai1207.github.io/context-weigh/120-tokens.html) · [Share your result](https://github.com/ontaraai1207/context-weigh/issues/8)
 
-## Install v1.1.0
+## Install v1.1.1
 
 Use Python 3.9+ and Git in an activated virtual environment. Run these commands from a Git checkout.
 
 ```sh
-python -m pip install --no-index --find-links https://ontaraai1207.github.io/context-weigh/packages/ context-weigh==1.1.0
+python -m pip install --no-index --find-links https://ontaraai1207.github.io/context-weigh/packages/ context-weigh==1.1.1
 context-weigh --version
 context-weigh dashboard
 ```
@@ -25,10 +25,10 @@ context-weigh dashboard
 Already using uv? Run the dashboard in an isolated tool environment.
 
 ```sh
-uvx --no-index --find-links https://ontaraai1207.github.io/context-weigh/packages/ --from context-weigh==1.1.0 context-weigh dashboard
+uvx --no-index --find-links https://ontaraai1207.github.io/context-weigh/packages/ --from context-weigh==1.1.1 context-weigh dashboard
 ```
 
-Both commands use the [GitHub release wheel](https://github.com/ontaraai1207/context-weigh/releases/download/v1.1.0/context_weigh-1.1.0-py3-none-any.whl). The [download page](https://ontaraai1207.github.io/context-weigh/packages/) includes a SHA-256 link and offline instructions. The first download needs a connection. Scanning and matching run locally.
+Both commands use the [GitHub release wheel](https://github.com/ontaraai1207/context-weigh/releases/download/v1.1.1/context_weigh-1.1.1-py3-none-any.whl). The [download page](https://ontaraai1207.github.io/context-weigh/packages/) includes a SHA-256 link and offline instructions. The first download needs a connection. Scanning and matching run locally.
 
 ## Why I built it
 
@@ -40,10 +40,10 @@ That's why I added `select`. Now I can search for a specific function like `crea
 
 ## Try it
 
-Prefer installing from source? Install the [v1.1.0 release](https://github.com/ontaraai1207/context-weigh/releases/tag/v1.1.0) in a virtual environment directly from GitHub.
+Prefer installing from source? Install the [v1.1.1 release](https://github.com/ontaraai1207/context-weigh/releases/tag/v1.1.1) in a virtual environment directly from GitHub.
 
 ```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/ontaraai1207/context-weigh.git
+git clone --branch v1.1.1 --depth 1 https://github.com/ontaraai1207/context-weigh.git
 cd context-weigh
 python -m pip install .
 context-weigh --version
@@ -79,7 +79,7 @@ context-weigh dashboard --budget 8000
 
 Click files or folders in the token map to change the selection. The language chart shows the full scan. Compare raw file tokens with the selected contents, then check the ring for the estimate **including Markdown**. The dashboard uses four bytes per token. Use the CLI with `--tokenizer` for a model-specific count.
 
-- **Match files** ranks the whole scan locally using task words in names, paths, the first 128 KiB of text, definitions and import links. Try `change loan period and update its test`. Inspect **Why these files?** for matches and files that exceed the remaining budget. Generated or flagged files, protected files, invalid UTF-8 and duplicate content are skipped. Suggestions count Markdown formatting and respect the 16 MiB preview cap.
+- **Match files** ranks the whole scan locally using task words in names, paths, the first 128 KiB of text, definitions and import links. Try `change loan period and update its test`. Inspect **Why these files?** for each file’s standalone Markdown estimate. Skipped matches show the shortfall at that step or the preview limit. The combined estimate rounds once, so adding individual costs can overstate the total. Generated or flagged files, protected files, invalid UTF-8 and duplicate content are skipped. Suggestions count Markdown formatting and respect the 16 MiB preview cap.
 - **Use suggestions** replaces your selection across all filters. **Undo selection** restores the state before the last application, including any files you subsequently toggled. Refresh clears undo history. Ranking reads the working tree again. If files changed, refresh first.
 - **Fit to budget** keeps the smallest unflagged files from the current selection first. Use the file explorer to add important files back. For task relevance, use `context-weigh bundle`.
 - **Preview & export** shows the exact Markdown before download. Over-budget downloads are blocked. Previews are limited to 16 MiB. Sensitive-file checks can miss secrets or block safe examples. Review the result before sharing.

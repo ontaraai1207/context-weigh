@@ -70,7 +70,7 @@ jobs:
       github.event_name == 'push' &&
       github.repository == 'ontaraai1207/context-weigh' &&
       github.ref == 'refs/heads/main' &&
-      github.event.head_commit.message == 'Launch Context Weigh v1.1.0'
+      github.event.head_commit.message == 'Launch Context Weigh v1.1.1'
     needs: [test, distribution, macos]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -82,7 +82,7 @@ jobs:
         with:
           name: context-weigh-distributions
           path: packages
-      - name: Publish verified v1.1.0 assets on GitHub
+      - name: Publish verified v1.1.1 assets on GitHub
         working-directory: packages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -90,11 +90,11 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum --check SHA256SUMS
-          test -s context_weigh-1.1.0-py3-none-any.whl
-          test -s context_weigh-1.1.0.tar.gz
+          test -s context_weigh-1.1.1-py3-none-any.whl
+          test -s context_weigh-1.1.1.tar.gz
           test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          if gh release view v1.1.0 >/dev/null 2>&1; then
-            echo "v1.1.0 already exists. No changes made."
+          if gh release view v1.1.1 >/dev/null 2>&1; then
+            echo "v1.1.1 already exists. No changes made."
             exit 0
           fi
           cat > ../notes.md <<'NOTES'
@@ -103,23 +103,23 @@ jobs:
           Download the wheel below, then run these commands from your Git checkout using the downloaded file's path.
 
           ```sh
-          python -m pip install context_weigh-1.1.0-py3-none-any.whl
+          python -m pip install context_weigh-1.1.1-py3-none-any.whl
           context-weigh dashboard
           context-weigh select "fix login" --budget 4000
           ```
 
           The core requires Python 3.9+ and Git. It runs locally without an API key. The default token count is an estimate. Use a local tokenizer for strict counts and review the output for sensitive content before sharing.
 
-          ## Changes in 1.1.0
+          ## Changes in 1.1.1
 
-          - Describe a task in the dashboard and choose Match files. Review reasons, see what did not fit and apply or undo the suggestions.
-          - Try the [120-token challenge](https://ontaraai1207.github.io/context-weigh/try.html#challenge) with preset examples, no upload or installation required.
-          - Git scans now deduplicate tracked paths in Python, including on Git versions without the --deduplicate option.
-          - Reports recognize .mts and .cts as TypeScript and .cjs as JavaScript.
+          - See each match’s standalone Markdown cost, including files that did not fit. Thanks to [gravion-ux](https://github.com/ontaraai1207/context-weigh/pull/12).
+          - Check how many estimated tokens a match exceeds the budget by at each step. The dashboard identifies the 16 MiB preview limit separately.
+          - Diagnose missing files with a temporary Git example from [Murtuza-Chawala](https://github.com/ontaraai1207/context-weigh/pull/14).
+          - Find the TensorBlock MCP listing from the [README badge](https://github.com/ontaraai1207/context-weigh/pull/13).
 
           The release requires passing Linux, Windows, macOS 15 Intel and distribution checks.
 
           [Guide](https://ontaraai1207.github.io/context-weigh/) · [Ten-repository evaluation](https://github.com/ontaraai1207/context-weigh/tree/v1.0.0/benchmarks)
           NOTES
-          gh release create v1.1.0 --target "$GITHUB_SHA" --title "Context Weigh v1.1.0" --notes-file ../notes.md context_weigh-1.1.0-py3-none-any.whl context_weigh-1.1.0.tar.gz SHA256SUMS
-          gh release view v1.1.0 --json url,isDraft,assets --jq '{url,isDraft,files:[.assets[].name]}'
+          gh release create v1.1.1 --target "$GITHUB_SHA" --title "Context Weigh v1.1.1" --notes-file ../notes.md context_weigh-1.1.1-py3-none-any.whl context_weigh-1.1.1.tar.gz SHA256SUMS
+          gh release view v1.1.1 --json url,isDraft,assets --jq '{url,isDraft,files:[.assets[].name]}'

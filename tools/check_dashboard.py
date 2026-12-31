@@ -37,7 +37,19 @@ with tempfile.TemporaryDirectory() as root, sync_playwright() as p:
     page.fill("#task", "huge")
     page.click("#match")
     page.get_by_text("No matches fit", exact=False).wait_for()
-    assert "Markdown tokens on its own" in page.text_content("#reasons")
+    # 10,000 bytes plus the Markdown heading and fences make 10,031 bytes.
+    reasons = page.text_content("#reasons")
+    assert "2,508 Markdown tokens on its own" in reasons, reasons
+    assert "1,508 tokens over budget" in reasons, reasons
+    page.fill("#limit", "2507")
+    page.click("#match")
+    page.get_by_text("1 token over budget", exact=False).wait_for()
+    assert page.is_hidden("#apply")
+    page.fill("#limit", "2508")
+    page.click("#match")
+    page.wait_for_selector("#apply")
+    assert "Fits" in page.text_content("#reasons")
+    page.fill("#limit", "1000")
     page.fill("#task", "example")
     page.click("#match")
     page.wait_for_selector("#apply")

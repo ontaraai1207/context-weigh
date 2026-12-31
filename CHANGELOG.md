@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 · 2026-12-31
+
+- See each match’s standalone Markdown cost, including files that did not fit. Thanks to [gravion-ux](https://github.com/ontaraai1207/context-weigh/pull/12).
+- Check how many estimated tokens a match exceeds the budget by at each step. The dashboard identifies the 16 MiB preview limit separately.
+- Diagnose missing files with a temporary Git example from [Murtuza-Chawala](https://github.com/ontaraai1207/context-weigh/pull/14).
+- Find the TensorBlock MCP listing from the [README badge](https://github.com/ontaraai1207/context-weigh/pull/13).
+
 ## 1.1.0 · 2026-12-31
 
 - Match files to a task in the local dashboard. Review reasons and budget omissions, apply suggestions and undo the selection. Matching uses the CLI ranking logic and accounts for Markdown overhead.

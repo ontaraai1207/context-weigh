@@ -13,13 +13,13 @@ from pathlib import Path
 from context_weigh import (
     STOP,
     add_dependencies,
-    words,
     checked_content,
     git_root,
     inventory,
     public,
     render,
     sensitive,
+    words,
 )
 
 ASSETS = {

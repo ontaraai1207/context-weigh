@@ -141,7 +141,7 @@ async function request(path, body) {
       <nav class="sample" aria-label="Demo links">
         <strong>Try the dashboard · No uploads</strong>
         <a id="start" href="#challenge">Try the 120-token challenge</a>
-        <a href="https://ontaraai1207.github.io/context-weigh/#install">Install v1.1.0 ↗</a>
+        <a href="https://ontaraai1207.github.io/context-weigh/#install">Install v1.1.1 ↗</a>
         <a href="https://github.com/ontaraai1207/context-weigh/issues/new?template=feedback.yml">Give feedback ↗</a>
       </nav>
       <section id="mission" aria-labelledby="goal" hidden>

@@ -285,19 +285,25 @@ $("taskForm").onsubmit = async (event) => {
     const { matches } = await request("/recommend", { revision: data.revision, task });
     if (ticket !== generation) return;
     const byPath = new Map(files.map(f => [f.path, f]));
-    const cap = Math.min(budget * 4, 16 * 1024 * 1024);
+    const previewLimit = 16 * 1024 * 1024;
+    const cap = Math.min(budget * 4, previewLimit);
     const next = new Set();
     let used = 0, skipped = 0;
     for (const { path, reasons } of matches) {
       const f = byPath.get(path);
       if (!f || !selectable(f) || f.flags.length) continue;
-      const fits = used + f.bundle_bytes <= cap;
+      const combined = used + f.bundle_bytes;
+      const fits = combined <= cap;
+      const shortfall = Math.ceil(combined / 4) - budget;
+      const verdict = fits ? "Fits"
+        : combined > previewLimit ? "Exceeds the 16 MiB preview limit at this step"
+        : fmt(shortfall) + (shortfall === 1 ? " token" : " tokens") + " over budget at this step";
       if (fits) {
         next.add(path);
         used += f.bundle_bytes;
       } else skipped++;
       const item = element("li");
-      item.append(element("strong", path), " · ", fits ? "Fits" : "Too large for remaining space",
+      item.append(element("strong", path), " · ", verdict,
         " · ", fmt(Math.ceil(f.bundle_bytes / 4)) + " Markdown tokens on its own",
         " · ", reasons.join(" · "));
       $("reasons").append(item);
@@ -306,7 +312,7 @@ $("taskForm").onsubmit = async (event) => {
     $("why").open = !next.size;
     const result = next.size
       ? fmt(next.size) + " suggested · " + fmt(Math.ceil(used / 4)) + " estimated tokens with Markdown"
-      : matches.length ? "No matches fit. Increase the budget or pick files manually."
+      : matches.length ? "No matches fit. Check the limits below or pick files manually."
       : "No eligible matches. Try a filename or function name. Your selection is unchanged.";
     $("taskStatus").textContent = result + (skipped ? " · " + fmt(skipped) + " omitted for space" : "")
       + (budget * 4 > cap ? " · 16 MiB preview limit" : "");

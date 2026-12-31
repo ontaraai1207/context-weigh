@@ -3,7 +3,7 @@
   "displayName":"Context Weigh",
   "description":"Inspect local token usage and preview a task-specific Markdown bundle",
   "publisher":"ontaraai1207",
-  "version":"1.1.0",
+  "version":"1.1.1",
   "engines":{"vscode":"^1.85.0"},
   "main":"./extension.js",
   "capabilities":{"untrustedWorkspaces":{"supported":false}},

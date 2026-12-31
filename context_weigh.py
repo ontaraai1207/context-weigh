@@ -15,7 +15,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 LANGUAGES = {
     "vue": "Vue",

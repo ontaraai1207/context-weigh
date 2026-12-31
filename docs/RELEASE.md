@@ -1,4 +1,4 @@
-# Context Weigh 1.1.0 launch checklist
+# Context Weigh 1.1.1 launch checklist
 
 GitHub release assets are built from the launch commit after Linux, Windows, macOS 15 Intel and distribution checks pass. PyPI publication is a separate manual action and requires the complete CI run.
 
@@ -12,9 +12,9 @@ GitHub release assets are built from the launch commit after Linux, Windows, mac
 
 - In the GitHub repository create a deployment environment named `pypi`. Restrict deployments to main and configure review if available.
 - For a new project, add a [pending trusted publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) in the maintainer's PyPI account. Use project `context-weigh`, owner `ontaraai1207`, repository `context-weigh`, workflow `release.yml`, environment `pypi`. A pending publisher does not reserve a name. Stop if ownership is unclear.
-- Verify the GitHub release and tag `v1.1.0` on the tested main commit using the notes below. Leave the draft and prerelease flags off. Keep main unchanged until publication finishes.
-- In GitHub Actions, run **Publish an approved release** from main with tag `v1.1.0`. It checks the tag, release, version and CI result, rebuilds the packages and uses PyPI Trusted Publishing. No saved PyPI token is needed.
-- Verify `python -m pip install context-weigh==1.1.0` in another clean environment and run `context-weigh --version`. Only then advertise index installation. If a release is faulty, evaluate yanking it and ship a new version. Do not reuse a published version.
+- Verify the GitHub release and tag `v1.1.1` on the tested main commit using the notes below. Leave the draft and prerelease flags off. Keep main unchanged until publication finishes.
+- In GitHub Actions, run **Publish an approved release** from main with tag `v1.1.1`. It checks the tag, release, version and CI result, rebuilds the packages and uses PyPI Trusted Publishing. No saved PyPI token is needed.
+- Verify `python -m pip install context-weigh==1.1.1` in another clean environment and run `context-weigh --version`. Only then advertise index installation. If a release is faulty, evaluate yanking it and ship a new version. Do not reuse a published version.
 
 ## Release notes
 
