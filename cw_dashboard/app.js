@@ -298,6 +298,7 @@ $("taskForm").onsubmit = async (event) => {
       } else skipped++;
       const item = element("li");
       item.append(element("strong", path), " · ", fits ? "Fits" : "Too large for remaining space",
+        " · ", fmt(Math.ceil(f.bundle_bytes / 4)) + " Markdown tokens on its own",
         " · ", reasons.join(" · "));
       $("reasons").append(item);
     }

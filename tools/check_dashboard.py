@@ -37,6 +37,7 @@ with tempfile.TemporaryDirectory() as root, sync_playwright() as p:
     page.fill("#task", "huge")
     page.click("#match")
     page.get_by_text("No matches fit", exact=False).wait_for()
+    assert "Markdown tokens on its own" in page.text_content("#reasons")
     page.fill("#task", "example")
     page.click("#match")
     page.wait_for_selector("#apply")
