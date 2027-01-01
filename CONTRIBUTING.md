@@ -2,7 +2,7 @@
 
 The easiest way to help is to show where a recommendation went wrong. A three-file example and the command you ran are often enough. Use synthetic paths and fake data.
 
-Looking for a small code change? [Help separate CSS from Other in language reports](https://github.com/ontaraai1207/context-weigh/issues/17) or [browse open starter issues](https://github.com/ontaraai1207/context-weigh/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). Check for an existing volunteer before starting.
+[Browse open starter issues](https://github.com/ontaraai1207/context-weigh/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). Check for an existing volunteer before starting.
 
 1. Fork the repository, create a branch and run `python -m unittest -v` in the checkout.
 2. Add a regression test for your change. Keep the core usable with Python 3.9+, Git and the standard library. New integrations should be optional and offline by default.
