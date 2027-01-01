@@ -46,6 +46,7 @@ LANGUAGES = {
     "json": "JSON",
     "html": "HTML",
     "css": "CSS",
+    "css": "CSS",
     "yml": "YAML",
     "yaml": "YAML",
     "toml": "TOML",

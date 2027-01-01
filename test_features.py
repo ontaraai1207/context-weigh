@@ -68,6 +68,13 @@ class Features(unittest.TestCase):
         )
         self.assertEqual(report["bytes"], sum(len(s) for s in files.values()))
 
+    def test_css_language(self):
+        files = {"layout.css": "12345678", "THEME.CSS": "1234", "a.unknown": "1234"}
+        self.files(files)
+        report = self.run_json()
+        self.assertEqual(report["languages"], {"CSS": 3, "Other": 1})
+        self.assertEqual(report["estimated_tokens"], 4)
+
     def test_price_and_window(self):
         self.files({"a": "x" * 4000})
         r = self.run_json("--window", "500", "--price", "2.5")
