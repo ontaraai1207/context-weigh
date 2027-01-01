@@ -68,6 +68,25 @@ class Features(unittest.TestCase):
         )
         self.assertEqual(report["bytes"], sum(len(s) for s in files.values()))
 
+    def test_cpp_source_and_header_breakdown(self):
+        files = {
+            "main.cpp": "1234",
+            "io.cc": "1234",
+            "parse.cxx": "1234",
+            "io.hh": "1234",
+            "api.HPP": "1234",
+            "parse.hxx": "1234",
+            "shared.h": "1234",
+            "legacy.c": "1234",
+            "data.unknown": "1234",
+        }
+        self.files(files)
+        report = self.run_json()
+        self.assertEqual(
+            report["languages"], {"C++": 6, "C/C++": 1, "C": 1, "Other": 1}
+        )
+        self.assertEqual(report["estimated_tokens"], 9)
+
     def test_price_and_window(self):
         self.files({"a": "x" * 4000})
         r = self.run_json("--window", "500", "--price", "2.5")
