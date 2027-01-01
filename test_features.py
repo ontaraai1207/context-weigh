@@ -46,6 +46,13 @@ class Features(unittest.TestCase):
         self.assertEqual(r["largest"][0]["tokens"], 2)
         self.assertEqual(len(r["largest"]), 1)
 
+    def test_css_language(self):
+        files = {"layout.css": "12345678", "THEME.CSS": "1234", "a.unknown": "1234"}
+        self.files(files)
+        report = self.run_json()
+        self.assertEqual(report["languages"], {"CSS": 3, "Other": 1})
+        self.assertEqual(report["estimated_tokens"], 4)
+
     def test_component_language_breakdown(self):
         files = {"Card.vue": "<p>é</p>", "List.svelte": "abcd", "a.unknown": "12345"}
         self.files(files)
