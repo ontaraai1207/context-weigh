@@ -68,6 +68,22 @@ class Bundles(unittest.TestCase):
         self.assertEqual(self.plan(budget=r["tokens"])["markdown"], r["markdown"])
         self.assertEqual(self.plan(budget=r["tokens"] - 1)["markdown"], "")
 
+    def test_two_pins_require_the_full_bundle_budget(self):
+        self.add("login.py", "def login():\n    return True\n")
+        self.add("test_login.py", "def test_login():\n    assert login()\n")
+        pins = ["login.py", "test_login.py"]
+        full = self.plan(pins=pins)
+
+        exact = self.plan(pins=pins, budget=full["tokens"])
+        self.assertEqual([item["path"] for item in exact["included"]], pins)
+        self.assertEqual(exact["markdown"], full["markdown"])
+        self.assertEqual(exact["remaining"], 0)
+
+        with self.assertRaises(ValueError) as rejected:
+            self.plan(pins=pins, budget=full["tokens"] - 1)
+        self.assertIn("test_login.py", str(rejected.exception))
+        self.assertIn("over budget", str(rejected.exception))
+
     def test_pin_first_and_reject_unavailable(self):
         self.add("login.py", "x = 1")
         self.add("other.py", "x = 2")
