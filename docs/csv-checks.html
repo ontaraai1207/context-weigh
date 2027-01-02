@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two ways a spreadsheet can be off by 50,000 · Developer notes</title>
+<meta name="description" content="Try two small CSV examples. Spot duplicate invoices after a join and see how one date can move a payment between months.">
+<link rel="alternate" type="application/rss+xml" href="notes.xml" title="Developer notes">
+<style>
+*{box-sizing:border-box}body{background:#faf9f4;color:#192e33;margin:0;font:17px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:32px 20px 60px}a{color:#00635d;text-underline-offset:4px}header,footer{font-size:.9rem;padding:14px 0;border-block:1px solid #ccd6d1}h1,h2{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,7vw,3.7rem);margin:36px 0 20px}h2{margin-top:42px}table{border-collapse:collapse;width:100%;font-size:clamp(.85rem,3.5vw,1rem);font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cdd5cf;text-align:right;padding:9px 4px}th:first-child,td:first-child{text-align:left}details{padding:15px;background:#e3f1eb;border-radius:8px;margin:20px 0}summary{cursor:pointer;font-weight:650}details p:last-child{margin-bottom:0}footer{margin-top:42px}code{font-size:.95em}a:focus-visible,summary:focus-visible{outline:3px solid #ba6500}
+</style></head><body><main>
+<header><a href="./#notes">Developer notes</a> / Monika · 2 January 2027</header>
+<h1>Two ways a spreadsheet can be off by 50,000</h1>
+<p>One report has extra rows. The other has the right number of rows and the right annual total. Can you spot both problems before opening the answers?</p>
+<p>I maintain two free tools for checking CSV exports. Both examples below use invented data. You can try them without selecting a file or signing in.</p>
+<h2>1. Three invoices, four payments</h2>
+<table><thead><tr><th>Invoice</th><th>Amount</th><th>Payments</th></tr></thead><tbody>
+<tr><td>INV-001</td><td>30,000</td><td>2</td></tr><tr><td>INV-002</td><td>20,000</td><td>2</td></tr><tr><td>INV-003</td><td>10,000</td><td>0</td></tr></tbody></table>
+<p>Join the invoices to individual payments by invoice ID, keeping every invoice. What happens if you sum the invoice amount after the join?</p>
+<details><summary>Check the row count and sum</summary><p>The first two invoices each appear twice. The last appears once. Five rows now add up to <strong>110,000</strong> instead of 60,000.</p><p>Switching to an inner join drops the unpaid invoice and leaves 100,000. The copies remain. If you need one row per invoice, first group payments by invoice ID, then check that the grouped IDs are unique.</p></details>
+<p><a href="../join-lens/">Try the left and inner joins in Join Lens</a></p>
+<h2>2. Which month gets the 50,000?</h2>
+<p>A different file has three entries. Two use year-month-day. The first comes from a source with no stated date order.</p>
+<table><thead><tr><th>Source date</th><th>Amount</th></tr></thead><tbody>
+<tr><td>04/05/2027</td><td>50,000</td></tr><tr><td>2027-04-20</td><td>10,000</td></tr><tr><td>2027-05-20</td><td>20,000</td></tr></tbody></table>
+<p>What can you say about April from these rows alone?</p>
+<details><summary>Compare both readings</summary><p>Day-first puts the first entry on 4 May. April totals <strong>10,000</strong>. Month-first puts it on 5 April. April totals <strong>60,000</strong>. Both reports still add up to 80,000.</p><p>Check the original record or the export specification before choosing an order. The annual total cannot tell you which one is right.</p></details>
+<p><a href="../date-drift/">Compare the months in Date Drift</a></p>
+<h2>What was hard to spot?</h2>
+<p>One sentence is enough. Tell me which number you expected and where the report surprised you. Please use only the examples above. Leave private files, names and screenshots out of public issues.</p>
+<p><a href="https://github.com/ontaraai1207/join-lens/issues/new?title=Feedback%20on%20the%20split-payment%20example">Give Join Lens feedback</a> · <a href="https://github.com/ontaraai1207/date-drift/issues/new?title=Feedback%20on%20the%20April%20example">Give Date Drift feedback</a></p>
+<footer>Built for offline use. If a tool helped, you can star <a href="https://github.com/ontaraai1207/join-lens">Join Lens</a> or <a href="https://github.com/ontaraai1207/date-drift">Date Drift</a> on GitHub. <a href="notes.xml">RSS</a></footer>
+</main></body></html>
