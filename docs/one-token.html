@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One more token, six fewer files · Context Weigh</title>
+<meta name="description" content="How a budget change from 3,221 to 3,222 selected the file containing the test I needed. Reproduce this on a real Git checkout.">
+<meta property="og:title" content="One more token, six fewer files"><meta property="og:description" content="How a budget change from 3,221 to 3,222 selected the file containing the test I needed. Reproduce this on a real Git checkout.">
+<link rel="canonical" href="https://ontaraai1207.github.io/context-weigh/one-token.html"><link rel="icon" href="logo.svg">
+  <style>
+    * {box-sizing:border-box}
+    body {background:#fafaff;color:#24223e;max-width:800px;margin:auto;padding:26px 5% 60px;font:17px/1.6 system-ui;overflow-wrap:anywhere}
+    header,footer {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:15px}
+    header a:first-child {display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-size:19px}
+    a {color:#513ac9;text-underline-offset:4px;font-weight:600}
+    h1,h2 {line-height:1.08;letter-spacing:-.045em}
+    h1 {font-size:clamp(40px,6vw,68px);margin:10px 0 24px}
+    h2 {margin-top:42px}
+    .by {margin:52px 0 0;color:#595478;font-size:14px}
+    .task {padding:14px 20px;border-left:4px solid #634dd8;background:#eeebff}
+    .pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:28px}
+    .pair div {background:white;border:1px solid #dddcf1;border-radius:18px;padding:20px;font-size:15px}
+    strong {display:block;font-size:36px;line-height:1.4;letter-spacing:-.04em}
+    small {font-size:14px;font-weight:500;letter-spacing:0}
+    .track {display:block;background:#eeeef7;height:9px;border-radius:10px;margin:12px 0 20px}
+    .track::before {content:"";display:block;height:100%;border-radius:10px;background:#6250d8;width:58.333%}
+    .pair div+div .track::before {width:98.333%;background:#087861}
+    .cta {display:inline-block;background:#533cc9;color:white;padding:12px 20px;border-radius:10px;text-decoration:none}
+    footer {margin-top:44px;border-top:1px solid #cfcee5;padding-top:24px}
+    @media(min-width:900px){body{padding-inline:24px}}
+  
+pre{overflow:auto;padding:18px;background:#201e39;color:#f7f6ff;border-radius:12px;font:14px/1.65 monospace}
+details{margin:24px 0;padding:14px 18px;background:white;border:1px solid #dddcf1;border-radius:12px}
+summary{cursor:pointer;font-weight:650;color:#513ac9}
+code{font-size:.92em}h1{font-size:clamp(38px,6vw,60px)}header a:first-child{font-weight:bold}a:focus-visible,summary:focus-visible{outline:3px solid #088369;outline-offset:4px}
+</style></head><body>
+<header><a href="https://github.com/ontaraai1207/context-weigh">Context Weigh</a><a href="./">Context Weigh docs</a></header>
+<main><article><p class="by">By Monika · Project maintainer · 2 January 2027</p>
+<h1>One more token, six fewer files</h1><p>I wanted to inspect <code>test_css_language</code>, a regression test in Context Weigh. At a budget of 3,221 estimated tokens, my own tool selected seven files. None contained the test. At 3,222 it picked just one. That file had the answer.</p>
+<div class="pair"><div><small>Budget 3,221 · 371 left</small><strong>7 files</strong>2,850 estimated tokens. The file I wanted was in the omitted list.</div><div><small>Budget 3,222 · 0 left</small><strong>1 file</strong><a href="https://github.com/ontaraai1207/context-weigh/blob/833e7366fc5ba76176b1dfc713a1018d6abcec39/test_features.py#L49">test_features.py</a> fit exactly.</div></div>
+<h2>Why the list shrank</h2>
+<p>The selector tries whole files in ranked order. At the smaller budget it skipped the highest-ranked file and kept looking. Several smaller matches fit, including files that matched only broad terms such as <code>test</code>. At the larger budget, the first file used the entire allowance.</p>
+<details><summary>Which seven files filled the smaller budget?</summary><pre>test_release.py          571
+test_context_weigh.py    377
+test_real_projects.py    623
+pyproject.toml           334
+CONTRIBUTING.md          422
+vscode/extension.js      431
+MANIFEST.in               92</pre></details>
+<h2>Reproduce the switch</h2>
+<p>In a fresh directory with Git and Python 3.12, use this pinned revision. I used Linux and LF line endings. The default estimate uses bytes divided by four. Model tokenizers, line endings and Markdown formatting can change the totals.</p>
+<pre>git clone https://github.com/ontaraai1207/context-weigh.git
+cd context-weigh
+git -c core.autocrlf=false checkout --detach 833e7366fc5ba76176b1dfc713a1018d6abcec39
+python3 context_weigh.py select test_css_language --budget 3221
+python3 context_weigh.py select test_css_language --budget 3222</pre>
+<p class="task">Before sending a shortlist to an assistant, read the first “Did not fit” entry. If it contains the symbol you're debugging, check the relevant lines before spending more tokens on supporting files.</p>
+<p><a class="cta" href="try.html#challenge">Try a smaller example</a></p>
+<p><a href="https://github.com/ontaraai1207/context-weigh/issues/new?template=selection.yml">Report a missed file</a> with a fictional task, budget and filename. I’d especially like examples where the top result was too large and a smaller file was more useful.</p>
+</article></main>
+<footer><a href="https://github.com/ontaraai1207/context-weigh">View Context Weigh on GitHub</a><a href="same-command.html">Read next · One PATH change, three different results</a></footer>
+</body></html>

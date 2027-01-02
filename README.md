@@ -10,6 +10,8 @@ Give Context Weigh a coding task and a token budget. It suggests which files to 
 
 It runs locally with Python 3.9+ and modern Git. The core tool needs no third-party packages, network connection or API key.
 
+[One more token, six fewer files](https://ontaraai1207.github.io/context-weigh/one-token.html) · Reproduce a surprising selection boundary on this repository.
+
 **[Try the 120-token challenge](https://ontaraai1207.github.io/context-weigh/try.html#challenge)** · [See how 70 and 118 tokens led to different choices](https://ontaraai1207.github.io/context-weigh/120-tokens.html) · [Share your result](https://github.com/ontaraai1207/context-weigh/issues/8)
 
 ## Install v1.1.1

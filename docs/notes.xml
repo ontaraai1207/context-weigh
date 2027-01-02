@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Developer notes by Monika</title><link>https://ontaraai1207.github.io/context-weigh/#notes</link><description>Reproducible experiments for developers working with coding assistants.</description>
+<item><title>One more token, six fewer files</title><description>How a budget change from 3,221 to 3,222 selected the file containing the test I needed. Reproduce this on a real Git checkout.</description><link>https://ontaraai1207.github.io/context-weigh/one-token.html</link><guid>https://ontaraai1207.github.io/context-weigh/one-token.html</guid><pubDate>Sat, 02 Jan 2027 05:20:00 GMT</pubDate></item>
+<item><title>One PATH change, three different results</title><description>Test missing tools, different installations and symlinks without running an executable or sharing your PATH.</description><link>https://ontaraai1207.github.io/context-weigh/same-command.html</link><guid>https://ontaraai1207.github.io/context-weigh/same-command.html</guid><pubDate>Sat, 02 Jan 2027 05:20:00 GMT</pubDate></item>
+</channel></rss>

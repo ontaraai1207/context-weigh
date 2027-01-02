@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One PATH change, three different results · AgentEnv Compare</title>
+<meta name="description" content="Test missing tools, different installations and symlinks without running an executable or sharing your PATH.">
+<meta property="og:title" content="One PATH change, three different results"><meta property="og:description" content="Test missing tools, different installations and symlinks without running an executable or sharing your PATH.">
+<link rel="canonical" href="https://ontaraai1207.github.io/context-weigh/same-command.html"><link rel="icon" href="logo.svg">
+  <style>
+    * {box-sizing:border-box}
+    body {background:#fafaff;color:#24223e;max-width:800px;margin:auto;padding:26px 5% 60px;font:17px/1.6 system-ui;overflow-wrap:anywhere}
+    header,footer {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:15px}
+    header a:first-child {display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-size:19px}
+    a {color:#513ac9;text-underline-offset:4px;font-weight:600}
+    h1,h2 {line-height:1.08;letter-spacing:-.045em}
+    h1 {font-size:clamp(40px,6vw,68px);margin:10px 0 24px}
+    h2 {margin-top:42px}
+    .by {margin:52px 0 0;color:#595478;font-size:14px}
+    .task {padding:14px 20px;border-left:4px solid #634dd8;background:#eeebff}
+    .pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:28px}
+    .pair div {background:white;border:1px solid #dddcf1;border-radius:18px;padding:20px;font-size:15px}
+    strong {display:block;font-size:36px;line-height:1.4;letter-spacing:-.04em}
+    small {font-size:14px;font-weight:500;letter-spacing:0}
+    .track {display:block;background:#eeeef7;height:9px;border-radius:10px;margin:12px 0 20px}
+    .track::before {content:"";display:block;height:100%;border-radius:10px;background:#6250d8;width:58.333%}
+    .pair div+div .track::before {width:98.333%;background:#087861}
+    .cta {display:inline-block;background:#533cc9;color:white;padding:12px 20px;border-radius:10px;text-decoration:none}
+    footer {margin-top:44px;border-top:1px solid #cfcee5;padding-top:24px}
+    @media(min-width:900px){body{padding-inline:24px}}
+  
+pre{overflow:auto;padding:18px;background:#201e39;color:#f7f6ff;border-radius:12px;font:14px/1.65 monospace}
+details{margin:24px 0;padding:14px 18px;background:white;border:1px solid #dddcf1;border-radius:12px}
+summary{cursor:pointer;font-weight:650;color:#513ac9}
+code{font-size:.92em}h1{font-size:clamp(38px,6vw,60px)}header a:first-child{font-weight:bold}a:focus-visible,summary:focus-visible{outline:3px solid #088369;outline-offset:4px}
+</style></head><body>
+<header><a href="https://github.com/ontaraai1207/agentenv-compare">AgentEnv Compare</a><a href="./">Context Weigh docs</a></header>
+<main><article><p class="by">By Monika · Project maintainer · 2 January 2027</p>
+<h1>One PATH change, three different results</h1><p>A coding agent says a command is missing. You check a second command and it works. Does that mean the agent inherited your terminal’s setup?</p>
+<p>Here’s a Linux experiment with two temporary directories. The terminal searches the project directory first, then a shared directory. The simulated agent sees only the shared directory. Each “command” is a placeholder file.</p>
+<div class="task"><b>Predict the result.</b> Only the project has <code>hello</code>. Both directories have independent copies of <code>gh</code> with identical bytes. The project’s <code>shared</code> is a symlink to the other copy.</div>
+<details><summary>Reveal all three results</summary>
+<p><b>hello → missing_in_agent</b><br>The agent has no matching entry on its search path.</p>
+<p><b>gh → different_path</b><br>Both searches succeed. Identical contents still have different resolved paths.</p>
+<p><b>shared → same_path</b><br>The symlink resolves to the same target. Matching paths alone cannot prove that versions match across containers.</p></details>
+<h2>Run the experiment</h2>
+<p>From the <a href="https://github.com/ontaraai1207/agentenv-compare/releases/tag/v0.1.0-beta.1">extracted beta</a> directory, run this in a Linux shell with Python 3.12+. It changes PATH only inside the temporary Python process and launches none of the placeholder files.</p>
+<pre>python3 - &lt;&lt;'PY'
+import os, tempfile
+from pathlib import Path
+import agentenv
+
+with tempfile.TemporaryDirectory() as tmp:
+    project = Path(tmp) / 'project'
+    common = Path(tmp) / 'common'
+    project.mkdir()
+    common.mkdir()
+    for f in [project/'hello', project/'gh',
+              common/'gh', common/'shared']:
+        f.write_bytes(b'placeholder')
+        f.chmod(0o755)
+    (project/'shared').symlink_to(common/'shared')
+
+    def snapshot(role, *folders):
+        os.environ['PATH'] = os.pathsep.join(map(str, folders))
+        return agentenv.capture(role, ['hello', 'gh', 'shared'])
+
+    human = snapshot('human', project, common)
+    agent = snapshot('agent', common)
+    for row in agentenv.compare(human, agent)['results']:
+        print(row['tool'], row['status'])
+PY</pre>
+<h2>Check a real session</h2>
+<p>Run one capture in your terminal and another inside the agent. Choose a project-only command and a command you also have globally. If both resolve to a version manager’s shim, check the active version separately. The experiment tests path lookup only.</p>
+<p><a class="cta" href="https://github.com/ontaraai1207/agentenv-compare#compare-two-environments">Compare two environments</a></p>
+<p><a href="https://github.com/ontaraai1207/agentenv-compare/issues/1">Which status did you see?</a> Say whether you used this example or a real agent. Keep snapshots, raw paths and project names private.</p>
+</article></main>
+<footer><a href="https://github.com/ontaraai1207/agentenv-compare">View AgentEnv Compare on GitHub</a><a href="one-token.html">Read next · One more token, six fewer files</a></footer>
+</body></html>
